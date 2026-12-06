@@ -7,6 +7,8 @@ import com.splitwise.model.User;
 import com.splitwise.repository.GroupRepository;
 import com.splitwise.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -54,8 +56,9 @@ public class GroupService {
                 .orElseThrow(() -> new RuntimeException("Group not found with id: " + groupId));
     }
     
-    public List<Group> getUserGroups(Long userId) {
-        return groupRepository.findGroupsByUserId(userId);
+    public Page<GroupDTO> getUserGroups(Long userId, String nameFilter, Pageable pageable) {
+        return groupRepository.findGroupsByUserId(userId, nameFilter, pageable)
+                .map(this::convertToDTO);
     }
     
     public void addMemberToGroup(Long groupId, Long userId) {

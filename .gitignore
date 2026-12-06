@@ -30,7 +30,8 @@ target/
 *.log
 .env.local
 local.properties
-
+.env
+.gitignore
 # OS
 .DS_Store
 .AppleDouble

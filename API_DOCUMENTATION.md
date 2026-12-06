@@ -192,28 +192,42 @@ Response (200 OK):
 
 ### 3. Get User's Groups
 ```
-GET /groups/user/groups
+GET /groups/user/groups?page=0&size=20&sortBy=createdAt&sortDirection=DESC&name=trip
 Authorization: Bearer <token>
 
 Response (200 OK):
 {
-  "success": true,
-  "message": "User groups fetched successfully",
+  "sort": {
+    "supported": ["name", "createdAt", "updatedAt"],
+    "field": "createdAt",
+    "direction": "DESC"
+  },
+  "filters": {
+    "supported": ["name"],
+    "applied": {
+      "name": "trip"
+    }
+  },
+  "statusCode": 200,
   "data": [
     {
       "groupId": 1,
       "name": "Trip to Goa",
-      ...
-    },
-    {
-      "groupId": 2,
-      "name": "Monthly Groceries",
-      ...
+      "description": "Summer vacation expense group"
     }
   ],
-  "statusCode": 200
+  "meta": {
+    "totalElements": 1,
+    "page": 0,
+    "size": 20,
+    "totalPages": 1
+  }
 }
 ```
+
+`page` is zero-based. `size` defaults to 20 and must be between 1 and 100.
+`sortBy` accepts `name`, `createdAt`, or `updatedAt`; `sortDirection` accepts
+`ASC` or `DESC`. The optional `name` filter matches group names case-insensitively.
 
 ### 4. Add Member to Group
 ```
