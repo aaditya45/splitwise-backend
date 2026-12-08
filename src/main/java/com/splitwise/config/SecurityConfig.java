@@ -69,7 +69,9 @@ public class SecurityConfig {
                             "{\"success\":false,\"message\":\"Authentication required\",\"statusCode\":401}");
                 }))
                 .authorizeHttpRequests(authz -> authz
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/auth/**","/swagger-ui/**",
+    "/swagger-ui.html",
+    "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())

@@ -9,6 +9,8 @@ import com.splitwise.model.User;
 import com.splitwise.repository.GroupRepository;
 import com.splitwise.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -71,8 +73,9 @@ public class GroupService {
         return group.getMembers().stream().anyMatch(member -> member.getUserId().equals(userId));
     }
     
-    public List<Group> getUserGroups(Long userId) {
-        return groupRepository.findGroupsByUserId(userId);
+    public Page<GroupDTO> getUserGroups(Long userId, String nameFilter, Pageable pageable) {
+        return groupRepository.findGroupsByUserId(userId, nameFilter, pageable)
+                .map(this::convertToDTO);
     }
     
     public void addMemberToGroup(Long groupId, Long userId, Long requestedByUserId) {

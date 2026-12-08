@@ -174,6 +174,49 @@ Errors: `400` blank name; `400 "User not found with id: …"` for an unknown mem
 
 #### `GET /api/groups/user/groups`
 
+### 3. Get User's Groups
+```
+GET /groups/user/groups?page=0&size=20&sortBy=createdAt&sortDirection=DESC&name=trip
+Authorization: Bearer <token>
+
+Response (200 OK):
+{
+  "sort": {
+    "supported": ["name", "createdAt", "updatedAt"],
+    "field": "createdAt",
+    "direction": "DESC"
+  },
+  "filters": {
+    "supported": ["name"],
+    "applied": {
+      "name": "trip"
+    }
+  },
+  "statusCode": 200,
+  "data": [
+    {
+      "groupId": 1,
+      "name": "Trip to Goa",
+      "description": "Summer vacation expense group"
+    }
+  ],
+  "meta": {
+    "totalElements": 1,
+    "page": 0,
+    "size": 20,
+    "totalPages": 1
+  }
+}
+```
+
+`page` is zero-based. `size` defaults to 20 and must be between 1 and 100.
+`sortBy` accepts `name`, `createdAt`, or `updatedAt`; `sortDirection` accepts
+`ASC` or `DESC`. The optional `name` filter matches group names case-insensitively.
+
+### 4. Add Member to Group
+```
+POST /groups/{groupId}/members/{userId}
+Authorization: Bearer <token>
 `200`: `GroupDTO[]`, every group the caller is a member of.
 
 #### `GET /api/groups/{groupId}`
